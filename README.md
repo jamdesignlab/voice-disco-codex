@@ -2,7 +2,18 @@
 
 Build a track by speaking directions, humming a melody, and singing into your microphone. Codex turns directions into score edits. The browser renders the music and a reactive 3D projection.
 
-This independent, open-source project was inspired by [Google’s Voice Disco demo](https://x.com/Google/status/2134039753381285922). Credit to the Google team for the idea of directing and performing a track by voice.
+An independent, open-source studio inspired by the Google team's Voice Disco demo.
+
+## Watch both demos
+
+| Google's Voice Disco | Voice Disco with Codex |
+| --- | --- |
+| [Watch Google's original post](https://x.com/Google/status/2134039753381285922) | [![Preview of Voice Disco turning a hum into a lead](docs/media/demo-preview.gif)](https://github.com/jamdesignlab/voice-disco-codex/releases/download/v1.0.0/voice-disco-codex-demo.mp4) |
+| Google's demo shows a track taking shape through spoken directions, humming and singing, with the music and visuals changing as the session progresses. | This session starts with an empty score. Spoken directions build the arrangement, a hummed phrase becomes the synth lead, and a vocal take joins the mix. The 3D scene follows the live score. |
+
+[Watch the full Codex demo with sound](https://github.com/jamdesignlab/voice-disco-codex/releases/download/v1.0.0/voice-disco-codex-demo.mp4)
+
+The recording uses prerecorded GPT speech for the directions and original, synthesized hummed and sung parts fed through the browser’s microphone input. Codex processes the directions during the take. It follows the same performance workflow shown in Google’s demo, with this project’s own arrangement, sound and visuals.
 
 ## Start playing
 

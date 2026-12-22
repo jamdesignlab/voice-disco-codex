@@ -23,6 +23,7 @@ const files=[
   ...set('tools','bounce bundle check-codex playback record-live screen session sounds studio-check','.mjs'),
   'tools/session-player.html',
   ...set('docs','instruments.md session.md'),
+  'docs/media/demo-preview.gif',
   ...set('instruments','index.json sources.json players.bank')
 ].sort()
 const stable=new Date('2000-01-01T00:00:00Z')
@@ -46,7 +47,7 @@ try {
     if(names.has(file)||!lstatSync(path).isFile())throw Error('Expected a regular source file for '+file)
     names.add(file)
     const bytes=readFileSync(path)
-    if(!/\.(bank|png)$/.test(file) && /(?:\/Users\/|\/home\/|\x5cUsers\x5c|-----BEGIN \w* ?PRIVATE KEY-----)/i.test(bytes.toString()))
+    if(!/\.(bank|gif)$/.test(file) && /(?:\/Users\/|\/home\/|\x5cUsers\x5c|-----BEGIN \w* ?PRIVATE KEY-----)/i.test(bytes.toString()))
       throw Error('Remove machine-specific or private information from '+file)
     save(file,bytes)
   }
