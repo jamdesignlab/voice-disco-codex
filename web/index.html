@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#47169d">
+  <link rel="icon" href="/web/mark.svg">
+  <link rel="stylesheet" href="/web/main.css">
+  <title>Voice Disco · Codex 3D Composer Studio</title>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="brand" viewBox="0 0 40 40"><g transform="rotate(-31 20 20)"><ellipse cx="20" cy="20" rx="17" ry="15"/><ellipse cx="20" cy="20" rx="17" ry="10"/><ellipse cx="20" cy="20" rx="17" ry="4.7"/></g></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></symbol>
+    <symbol id="mix" viewBox="0 0 24 24"><path d="M5 3v7m0 5v6M12 3v12m0 5v1M19 3v2m0 5v11"/><circle cx="5" cy="12.5" r="2.5"/><circle cx="12" cy="17.5" r="2.5"/><circle cx="19" cy="7.5" r="2.5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="M7.4 6.5 2 12l5.4 5.5M16.6 6.5 22 12l-5.4 5.5M14 3 10 21"/></symbol>
+    <symbol id="screen" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.9 2.9 0 0 1 5.7.6c0 2.6-2.9 2-2.9 4.4m0 3h.01"/></symbol>
+    <symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.05M8.5 9h.05M12 9h.05M15.5 9h.05M19 9h.05M5 12h.05M8.5 12h.05M12 12h.05M15.5 12h.05M19 12h.05M8 15h8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 4.9Q6.5 3.1 8 4l12 7q1.5 1 0 2L8 20q-1.5 1-1.5-.9Z" fill="currentColor" stroke-width="1"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.3" d="M8 5.5v13M16 5.5v13"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12M6.5 10 12 15.5 17.5 10"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></symbol>
+    <symbol id="tempo" viewBox="0 0 24 24"><path d="m9 4-5 16h16l-3-10M9 4h5M9 16l9-13M7 16h10"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  </svg>
+  <main id="studio">
+    <canvas id="stage" role="img" aria-label="A tunnel of notes and light, synchronized with the music"></canvas>
+    <div id="shade"></div>
+    <header class="chrome">
+      <div class="brand"><svg><use href="#brand"/></svg><h1>Voice Disco</h1></div>
+      <button id="tempoButton" title="Tempo and mix" aria-label="Tempo and mix">
+        <span id="keyLabel">D minor</span><i></i><svg><use href="#tempo"/></svg><span id="bpmLabel">122 BPM</span>
+      </button>
+      <div id="setInfo" hidden>
+        <span id="sessionFlag">CODEX</span><time id="sessionClock">00:00</time>
+        <span id="sessionModels" hidden></span>
+        <span id="sessionVoice" hidden>AI-generated speech · GPT</span>
+      </div>
+      <nav aria-label="Studio tools">
+        <button id="helpButton" class="round" aria-label="How to play" title="How to play (?)"><svg><use href="#help"/></svg></button>
+        <button id="codeButton" class="round" aria-label="Live score" title="Live score (C)" aria-pressed="false"><svg><use href="#code"/></svg></button>
+        <button id="mixButton" class="round" aria-label="Mixer" title="Mixer (M)"><svg><use href="#mix"/></svg></button>
+        <button id="screenButton" class="round" aria-label="Fullscreen" title="Fullscreen (F)"><svg><use href="#screen"/></svg></button>
+      </nav>
+    </header>
+    <section id="trace" hidden aria-label="Score events">
+      <div class="legend"><b>01</b> / JSON_STREAM <span id="scoreState">READY</span><button class="round small" data-close="trace" aria-label="Hide score"><svg><use href="#close"/></svg></button></div>
+      <div id="log"></div>
+      <div id="cueProgram" hidden></div>
+      <form id="codeForm" autocomplete="off">
+        <input aria-label="Score command" placeholder="play bass; tone chords organ" id="codeInput" spellcheck="false" maxlength="1150">
+        <button class="round small" aria-label="Apply code"><svg><use href="#send"/></svg></button>
+      </form>
+    </section>
+    <section id="arrangement" aria-label="Playing score" hidden>
+      <div class="legend"><b>02</b> / SCORE <span id="partCount"></span></div>
+      <div id="arrangementRows"></div>
+    </section>
+    <section id="meterPanel" hidden aria-label="Stem levels">
+      <div class="legend"><b>05</b> / STEM_LEVELS <span>OUTPUT</span></div>
+      <div id="meters"></div>
+    </section>
+    <section id="pitchPanel" aria-label="Live note transcription" hidden>
+      <div class="legend"><b>03</b> / LIVE_NOTE_TRANSCRIPTION <span id="laneTitle">MIC</span></div>
+      <div class="pitchGrid">
+        <strong id="noteName">–</strong><div><span>DURATION</span><em id="length">0.00s</em><small id="noteMs">Waiting</small>
+          <div class="noteTrack"><i id="noteSpan"></i></div></div>
+      </div>
+      <div class="noteDetails"><span id="hzLabel">Listening</span><span id="midiLabel">MIDI –</span><span id="velocityLabel">VEL –</span></div>
+      <div id="noteSequence" aria-label="Notes from this phrase"></div>
+    </section>
+    <div id="lower">
+      <section id="message" role="status" aria-live="polite" hidden></section>
+      <form id="prompt" hidden autocomplete="off">
+        <input id="direction" aria-label="Musical direction for Codex" placeholder="Add a sparkling arpeggio…" maxlength="700" required>
+        <button class="round send" title="Send to Codex" aria-label="Send to Codex"><svg><use href="#send"/></svg></button>
+        <button type="button" class="round" data-close="prompt" aria-label="Close input"><svg><use href="#close"/></svg></button>
+      </form>
+      <div id="dock" class="chrome">
+        <button id="listen"><svg><use href="#mic"/></svg><span>Start listening</span><div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></button>
+        <button id="demo"><svg><use href="#play"/></svg><span>Play demo</span></button>
+        <button id="transport" class="round" aria-label="Pause" title="Pause (P)" hidden><svg><use href="#pause"/></svg></button>
+        <button id="undoButton" class="round" aria-label="Undo" title="Undo (U)" hidden><svg><use href="#undo"/></svg></button>
+        <i class="divider"></i>
+        <button id="typeButton" class="round" aria-label="Type a cue" title="Type a cue (/)"><svg><use href="#keys"/></svg></button>
+      </div>
+      <div id="hint" class="chrome">Voice cues go to Codex<span>·</span>Headphones recommended</div>
+    </div>
+    <button id="indicator" aria-label="Stop listening" title="Stop listening" hidden>
+      <i class="led"></i><svg><use href="#mic"/></svg><div class="waves"><i></i><i></i><i></i><i></i><i></i></div>
+    </button>
+    <button id="wake" aria-label="Show controls" hidden>Show controls</button>
+    <aside id="mixer" class="sheet" hidden>
+      <div class="sheetTitle"><h2>Mix</h2><button class="round" data-close="mixer" aria-label="Close mixer"><svg><use href="#close"/></svg></button></div>
+      <div class="tempoControl"><label for="speed">Tempo</label><input type="range" min="55" max="196" value="122" id="speed"><output id="tempoNumber">122 BPM</output></div>
+      <div id="chordStrip"></div>
+      <div id="layers"></div>
+      <div class="sheetTitle"><h3>Record a part</h3></div>
+      <div class="duo">
+        <button id="hum"><svg><use href="#sound"/></svg><span>Hum a lead</span></button>
+        <button id="sing"><svg><use href="#mic"/></svg><span>Sing vocals</span></button>
+      </div>
+      <label class="listenOption"><input type="checkbox" id="monitor" checked>Hear notes as I hum</label>
+      <div id="vocalFx" hidden><label for="timbre">Vocal sound</label>
+        <select id="timbre"><option value="natural">Original</option><option value="studio">Tuned</option><option value="high">Higher · bright</option><option value="harmony">Harmony</option><option value="low">Lower · deep</option><option value="coda">Duet ending</option></select>
+      </div>
+      <div class="duo actions"><button id="reset">Start over</button><button id="export"><svg><use href="#save"/></svg><span>Save WAV</span></button></div>
+    </aside>
+    <dialog id="guide" class="sheet">
+      <div class="sheetTitle"><h2>Play by voice</h2><button class="round" data-close="guide" aria-label="Close guide"><svg><use href="#close"/></svg></button></div>
+      <p>Wear headphones. Start listening, then speak one cue at a time. Watch the music change on the beat.</p>
+      <div id="suggestions"></div>
+      <p>After you ask to sing, wait for the mic cue. Sing or hum one phrase, then leave a short pause.</p>
+      <div class="shortcuts">
+        <span><kbd>Space</kbd> Listen</span><span><kbd>/</kbd> Type</span><span><kbd>P</kbd> Pause</span>
+        <span><kbd>H</kbd> Hum</span><span><kbd>V</kbd> Sing</span><span><kbd>F</kbd> Fullscreen</span>
+        <span><kbd>C</kbd> Score</span><span><kbd>M</kbd> Mix</span><span><kbd>U</kbd> Undo</span>
+      </div>
+      <p class="fine">Voice cues and typed requests use your signed-in Codex account. The hum and vocal buttons work locally. Play demo runs an example score without a microphone.</p>
+    </dialog>
+  </main>
+  <script type="module" src="/web/main.js"></script>
+</body>
+</html>

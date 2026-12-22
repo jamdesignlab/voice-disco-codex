@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.bank binary
+*.webp binary
+*.png binary
+*.jpg binary

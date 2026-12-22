@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Voice Disco • Session player</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#f5f5f8;--muted:#b2b6cc;--faint:#838aa6;--line:#ffffff1f;--mint:#78ecd8;--lav:#c9bdff;--mono:ui-monospace,'SFMono-Regular',monospace}
+body{margin:0;color:var(--fg);background:#0d0d14;font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
+main{margin:0 auto;width:min(1580px,94%);padding-bottom:40px}
+header,nav,.row,.status,.line{display:flex;align-items:center;gap:12px}
+header{height:78px;justify-content:space-between}
+h1{font-size:22px;font-weight:675;letter-spacing:-.75px;margin:0}
+h2{font-size:17px;margin:0;letter-spacing:-.3px}
+.mono,time,code{font:500 12px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+small{font-size:13px;color:var(--muted)}
+.dim{color:var(--muted)}
+a{color:var(--lav);text-decoration:none}
+a:hover{text-decoration:underline}
+.mark{width:34px;height:34px;border:2px solid var(--mint);border-radius:50%;position:relative;display:block;transform:rotate(-33deg)}
+.mark:before,.mark:after{content:"";position:absolute;inset:4px -2px;border:1.8px solid var(--mint);border-radius:100%}
+.mark:after{inset:10px -2px}
+.divide{height:19px;border-left:1px solid var(--line)}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid transparent;background:none;transition:background-color .2s}
+button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.btn,.download{padding:9px 14px;background:#21212e;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:560;white-space:nowrap}
+.btn:hover,.download:hover{background:#303040;text-decoration:none}
+.btn[aria-pressed=true]{color:#13201e;background:var(--mint)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(264px,22vw,330px);gap:24px;align-items:start}
+.player{min-width:0}
+.screen{border-radius:12px;box-shadow:0 0 0 1px #ffffff1c;overflow:hidden;background:#000}
+video{width:100%;aspect-ratio:16/9;display:block;cursor:pointer}
+aside{background:#15151f;overflow:hidden;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;min-height:330px;max-height:calc(min(145px + 39vw,855px))}
+aside .row{padding:16px 18px 14px;border-bottom:1px solid var(--line);justify-content:space-between}
+#chapters{overflow:auto;padding:6px 8px 10px;scrollbar-width:thin;scrollbar-color:#47485b transparent}
+.chapter{display:flex;align-items:center;gap:14px;width:100%;padding:10px 10px;text-align:left;border-radius:6px;font-size:14px;color:#d3d6e2}
+.chapter time{font-size:12px;min-width:33px;color:var(--faint)}
+.chapter:hover{background:#ffffff0a}
+.chapter[aria-current=true]{background:#253939;color:#dbfffa}
+.chapter[aria-current=true] time{color:var(--mint)}
+.status{margin:13px 0 2px;border-radius:8px;min-height:34px;font-size:14px;color:#dfdeeb}
+.status time{white-space:nowrap;color:var(--mint)}
+.status span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{margin:10px 0 0;flex-wrap:wrap;gap:7px}
+#source{padding-right:9px;text-transform:uppercase;letter-spacing:1.6px;color:var(--faint);font-size:11px}
+#hint{display:block;min-height:23px;margin:8px 0 0;color:var(--muted)}
+.contents{margin:25px 0 20px;border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+p{margin:8px 0 10px;color:var(--muted);max-width:82ch}
+p,.line{font-size:14px}
+.line{flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+.numbers{display:flex;gap:28px;margin:12px 0 0}
+.numbers span{display:block;color:var(--muted);font-size:13px}
+.numbers b{display:block;color:#f0eeff;font-weight:610;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.6px}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;color:#f9f7ff;font-weight:550}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin:10px 0 15px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;white-space:nowrap}
+th{color:var(--muted);font-size:12px;font-weight:550}
+td:first-child{color:var(--mint)}
+footer{color:var(--faint);font-size:12px;margin-top:16px}
+@media(max-width:1080px){.layout{gap:15px;grid-template-columns:minmax(0,1fr) 242px}.chapter{font-size:13px;gap:8px;padding:8px}aside{max-height:calc(39vw + 120px)}.numbers{gap:19px}.numbers b{font-size:20px}.btn{padding:9px 11px}}
+@media(max-width:880px){.layout,.contents{grid-template-columns:minmax(0,1fr)}aside{min-height:0;max-height:232px}#chapters{display:grid;grid-template-columns:1fr 1fr}.row .dim,.divide{display:none}.status{margin-top:8px}.contents{gap:18px}.chapter{font-size:14px}header{height:66px}}
+@media(max-width:540px){main{width:92%}.btn{padding:8px 10px;font-size:12px}#source{display:none}#chapters{grid-template-columns:1fr}.status{font-size:13px}h1{font-size:19px}.numbers{gap:17px}.numbers b{font-size:18px}.numbers span{font-size:12px}.mark{width:29px;height:29px}.mark:after{inset:9px -2px}.download{padding:8px 10px}}
+</style>
+<main>
+<header>
+ <div class="row"><i class="mark"></i><h1>Voice Disco</h1><i class="divide"></i><span class="dim">Session player</span></div>
+ <a class="download" download href="performance.mp4">Download MP4 ↓</a>
+</header>
+<div class="layout">
+ <section class="player" aria-label="Session playback">
+  <div class="screen"><video id="movie" src="performance.mp4" controls playsinline preload="auto" aria-label="Voice Disco live recording"></video></div>
+  <div class="status"><time id="timer">0:00</time><span id="caption">Start from an empty score</span></div>
+  <nav aria-label="Monitor mix">
+   <span class="mono" id="source">Listen</span>
+   <button class="btn" data-channel="mix" aria-pressed="true">Full mix</button>
+   <button class="btn" data-channel="mic" aria-pressed="false">Mic input</button>
+   <button class="btn" data-channel="band" aria-pressed="false">App only</button>
+   <button class="btn" data-channel="lead" aria-pressed="false">Lead solo</button>
+  </nav>
+  <small id="hint" aria-live="polite"></small>
+ </section>
+ <aside aria-label="Chapters">
+  <div class="row"><h2>Chapters</h2><small class="mono" id="duration"></small></div>
+  <div id="chapters"></div>
+ </aside>
+</div>
+<section class="contents">
+ <div>
+  <h2 id="takeHeading">Captured notes</h2>
+  <p id="noteList"></p>
+  <p id="description"></p>
+  <div class="line">
+   <a href="microphone.wav">Mic input</a><a href="music.wav">App output</a>
+   <a href="lead.wav">Dry lead</a><a href="performance.json">Event log</a>
+  </div>
+ </div>
+ <div>
+  <h2>Time to respond</h2>
+  <div class="numbers"><span><b id="draw"></b>First draw</span><span><b id="entry"></b>Score edit</span><span><b id="final"></b>Reply</span></div>
+  <p id="timeNote"></p>
+ </div>
+</section>
+<details>
+ <summary>Inspect the cues</summary>
+ <p>Voice and score show the two Codex turn durations in milliseconds. Edit and reply measure time after the microphone signal ends. A request to capture a part arms the microphone without immediately changing the score.</p>
+ <div class="scroll"><table><thead><tr><th>Time</th><th>Source</th><th>Score or part</th><th>Voice</th><th>Score</th><th>Edit</th><th>Reply</th></tr></thead><tbody id="rows"></tbody></table></div>
+</details>
+<footer id="privacy"></footer>
+</main>
+<script>
+const data=/*DATA*/
+const el=id=>document.getElementById(id)
+const movie=el('movie'), list=el('chapters')
+const time=sec=>Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0')
+const label=(id,t)=>{el(id).textContent=t}
+const audios={mic:new Audio('microphone.wav'),band:new Audio('music.wav'),lead:new Audio('lead.wav')}
+const help={
+ mix:'Microphone input and stereo playback together.',
+ mic:'The signal reaching the browser microphone, including any sound in the room.',
+ band:'Stereo output from the app, including the pitch guide and recorded vocals.',
+ lead:'Dry synth before effects. Silent until '+time(data.lead/1000)+'.'
+}
+let selected='mix',current=-1
+function sync(force=false){
+ const sound=audios[selected]
+ if(!sound)return
+ if(movie.paused||movie.seeking)sound.pause()
+ if(force || Math.abs(sound.currentTime-movie.currentTime)>.085)sound.currentTime=movie.currentTime
+ sound.playbackRate=movie.playbackRate
+ if(!movie.paused&&!movie.seeking&&!movie.ended&&sound.paused)sound.play().catch(error=>{
+   if(error.name==='NotAllowedError')label('hint','Press Play again to start the selected audio.')
+ })
+}
+function listen(channel){
+ for(const sound of Object.values(audios)) sound.pause()
+ selected=channel
+ movie.muted=selected!=='mix'
+ for(const b of document.querySelectorAll('[data-channel]'))b.setAttribute('aria-pressed',String(b.dataset.channel===channel))
+ label('hint',help[channel])
+ if(channel==='lead'&&data.lead!=null&&movie.currentTime<data.lead/1000)movie.currentTime=data.lead/1000-.05
+ sync(true)
+}
+function jump(t){
+ movie.currentTime=t/1000
+ movie.play().catch(()=>{})
+ refresh()
+}
+function refresh(){
+ const ms=movie.currentTime*1000
+ label('timer',time(ms/1000))
+ let index=0
+ data.chapters.forEach((chapter,j)=>{if(ms>=chapter.ms)index=j})
+ if(index!==current){
+   if(current>=0)list.children[current].removeAttribute('aria-current')
+   const b=list.children[index]
+   b.setAttribute('aria-current','true')
+   const s=b.getBoundingClientRect(),box=list.getBoundingClientRect()
+   if(s.bottom>box.bottom||s.top<box.top)list.scrollTop+=s.top-box.top-box.height*.43
+   current=index
+ }
+ label('caption',data.chapters[index].title)
+}
+for(const c of data.chapters){
+ const b=document.createElement('button'),t=document.createElement('time')
+ b.className='chapter'
+ t.textContent=time(c.ms/1000)
+ b.append(t,c.title)
+ b.onclick=()=>jump(c.ms)
+ list.append(b)
+}
+for (const b of document.querySelectorAll('[data-channel]'))b.onclick=()=>listen(b.dataset.channel)
+for(const ev of ['playing','seeking','seeked','pause','ended','ratechange','timeupdate']){
+ movie.addEventListener(ev,()=>{refresh();sync(ev==='seeked'||ev==='playing')})
+}
+movie.onwaiting=()=>audios[selected]?.pause()
+movie.onvolumechange=()=>{
+ if(selected!=='mix'&&!movie.muted)listen('mix')
+ for(const a of Object.values(audios)) a.volume=movie.volume
+}
+movie.onloadedmetadata=()=>label('duration',time(movie.duration))
+if(movie.readyState)label('duration',time(movie.duration))
+document.addEventListener('keydown',ev=>{
+ if(ev.target.closest('button,a,summary,video,input')||ev.altKey||ev.ctrlKey||ev.metaKey)return
+ if(ev.code==='Space'){ev.preventDefault();movie.paused?movie.play():movie.pause()}
+})
+function elapsed(ms){
+ if(!Number.isFinite(ms))return '—'
+ return ms>=1000?(ms/1000).toFixed(2)+' s':ms+' ms'
+}
+const hasLead=data.lead!=null
+document.querySelector('[data-channel="lead"]').hidden=!hasLead
+label('takeHeading',hasLead?'Microphone lead':'Recorded session')
+label('noteList',data.notes.length?data.notes.join('  ·  '):'No captured lead in this take.')
+label('description',data.description)
+label('draw',elapsed(data.visual))
+label('entry',elapsed(data.entry))
+label('final',elapsed(data.reply))
+label('timeNote',data.timingNote)
+label('privacy',(data.ai?'AI-generated spoken directions · ':'')+'Review this recording before sharing. It can include speech, music and on-screen transcripts.')
+if(data.warnings.length){
+ const box=document.createElement('p')
+ box.textContent=data.warnings.join(' ')
+ box.setAttribute('role','alert')
+ el('hint').after(box)
+}
+for(const r of data.rows){
+ const tr=document.createElement('tr')
+ for(const item of [time(r.start/1000),r.source,r.cue,r.voiceMs,r.scoreMs,r.edit,r.reply]){
+   const td=document.createElement('td')
+   td.textContent=item??'—'
+   tr.append(td)
+ }
+ el('rows').append(tr)
+}
+listen('mix')
+refresh()
+</script>
+</html>

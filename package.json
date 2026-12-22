@@ -1,0 +1,22 @@
+{
+  "name": "voice-disco-codex",
+  "version": "1.0.0",
+  "description": "A voice-directed music studio and 3D projection powered by Codex and the Web Audio API.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node tools/check-codex.mjs --doctor",
+    "demo": "node tools/bounce.mjs",
+    "sounds": "node tools/sounds.mjs",
+    "check:codex": "node tools/check-codex.mjs",
+    "check:studio": "node tools/studio-check.mjs",
+    "record:live": "node tools/record-live.mjs",
+    "pack:local": "node tools/bundle.mjs"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "rate": 48000,
+  "sha256": "7c17573a4bcaf57c3e5d59f7350aee27f490760273f7f626d0a40d43e41c2e7f",
+  "table": [
+    {
+      "id": "p48",
+      "instrument": "piano",
+      "root": 48,
+      "hz": 130.6,
+      "offset": 0,
+      "count": 103680,
+      "trim": 0,
+      "level": 0.338125
+    },
+    {
+      "id": "p55",
+      "instrument": "piano",
+      "root": 55,
+      "hz": 196.2,
+      "offset": 103680,
+      "count": 103680,
+      "trim": 0,
+      "level": 0.44352
+    },
+    {
+      "id": "p60",
+      "instrument": "piano",
+      "root": 60,
+      "hz": 261.54,
+      "offset": 207360,
+      "count": 103680,
+      "trim": 0,
+      "level": 0.347012
+    },
+    {
+      "id": "p67",
+      "instrument": "piano",
+      "root": 67,
+      "hz": 392.6,
+      "offset": 311040,
+      "count": 103680,
+      "trim": 0,
+      "level": 0.237982
+    },
+    {
+      "id": "p72",
+      "instrument": "piano",
+      "root": 72,
+      "hz": 523.28,
+      "offset": 414720,
+      "count": 103680,
+      "trim": 0,
+      "level": 0.278883
+    },
+    {
+      "id": "p79",
+      "instrument": "piano",
+      "root": 79,
+      "hz": 784.7,
+      "offset": 518400,
+      "count": 103680,
+      "trim": 0,
+      "level": 0.27828
+    },
+    {
+      "id": "f36",
+      "instrument": "fingerbass",
+      "root": 36,
+      "hz": 65.9,
+      "offset": 622080,
+      "count": 92160,
+      "trim": 7,
+      "level": 0.358411
+    },
+    {
+      "id": "f42",
+      "instrument": "fingerbass",
+      "root": 42,
+      "hz": 93.02,
+      "offset": 714240,
+      "count": 92160,
+      "trim": 0,
+      "level": 0.423181
+    },
+    {
+      "id": "f48",
+      "instrument": "fingerbass",
+      "root": 48,
+      "hz": 131.24,
+      "offset": 806400,
+      "count": 92160,
+      "trim": 4,
+      "level": 0.410776
+    },
+    {
+      "id": "f54",
+      "instrument": "fingerbass",
+      "root": 54,
+      "hz": 185.6,
+      "offset": 898560,
+      "count": 92160,
+      "trim": 0,
+      "level": 0.460594
+    },
+    {
+      "id": "hat",
+      "instrument": "hat",
+      "root": 0,
+      "hz": 0,
+      "offset": 990720,
+      "count": 9934,
+      "trim": 0,
+      "level": 0.078442
+    },
+    {
+      "id": "snare",
+      "instrument": "snare",
+      "root": 0,
+      "hz": 0,
+      "offset": 1000654,
+      "count": 15110,
+      "trim": 0,
+      "level": 0.166628
+    },
+    {
+      "id": "clap1",
+      "instrument": "clap",
+      "root": 0,
+      "hz": 0,
+      "offset": 1015764,
+      "count": 13920,
+      "trim": 25,
+      "level": 0.095948
+    },
+    {
+      "id": "clap2",
+      "instrument": "clap",
+      "root": 0,
+      "hz": 0,
+      "offset": 1029684,
+      "count": 13920,
+      "trim": 41,
+      "level": 0.100196
+    },
+    {
+      "id": "clap3",
+      "instrument": "clap",
+      "root": 0,
+      "hz": 0,
+      "offset": 1043604,
+      "count": 13920,
+      "trim": 17,
+      "level": 0.094666
+    },
+    {
+      "id": "clap4",
+      "instrument": "clap",
+      "root": 0,
+      "hz": 0,
+      "offset": 1057524,
+      "count": 13920,
+      "trim": 37,
+      "level": 0.089307
+    },
+    {
+      "id": "strings69",
+      "instrument": "strings",
+      "root": 69,
+      "hz": 441.033,
+      "offset": 1071444,
+      "count": 105600,
+      "trim": 2058,
+      "level": 0.134658
+    },
+    {
+      "id": "strings83",
+      "instrument": "strings",
+      "root": 83,
+      "hz": 987.045,
+      "offset": 1177044,
+      "count": 105600,
+      "trim": 1976,
+      "level": 0.090819
+    },
+    {
+      "id": "strings72",
+      "instrument": "strings",
+      "root": 72,
+      "hz": 522.083,
+      "offset": 1282644,
+      "count": 105600,
+      "trim": 1210,
+      "level": 0.207649
+    },
+    {
+      "id": "strings62",
+      "instrument": "strings",
+      "root": 62,
+      "hz": 295.509,
+      "offset": 1388244,
+      "count": 105600,
+      "trim": 4487,
+      "level": 0.118455
+    },
+    {
+      "id": "strings76",
+      "instrument": "strings",
+      "root": 76,
+      "hz": 658.09,
+      "offset": 1493844,
+      "count": 105600,
+      "trim": 3533,
+      "level": 0.090016
+    },
+    {
+      "id": "strings66",
+      "instrument": "strings",
+      "root": 66,
+      "hz": 368.174,
+      "offset": 1599444,
+      "count": 105600,
+      "trim": 3660,
+      "level": 0.052312
+    },
+    {
+      "id": "strings79",
+      "instrument": "strings",
+      "root": 79,
+      "hz": 782.322,
+      "offset": 1705044,
+      "count": 105600,
+      "trim": 3665,
+      "level": 0.052237
+    }
+  ]
+}

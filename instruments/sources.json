@@ -1,0 +1,220 @@
+[
+  {
+    "id": "p48",
+    "instrument": "piano",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/002-Bright%20Acoustic%20Piano/Upright1_Sus_C2_vl3_rr1.wav",
+    "bytes": 1478416,
+    "sha256": "d36b907e9b54e2d3d4e353f13f1201595ba8468d46d8487aa841824115756115",
+    "root": 48,
+    "hz": 130.6,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "p55",
+    "instrument": "piano",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/002-Bright%20Acoustic%20Piano/Upright1_Sus_G2_vl3_rr1.wav",
+    "bytes": 1384912,
+    "sha256": "f04d077e21896c7123561e40d466b9ac5b6af8ad6153129d5bdc4e9a7f44782e",
+    "root": 55,
+    "hz": 196.2,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "p60",
+    "instrument": "piano",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/002-Bright%20Acoustic%20Piano/Upright1_Sus_C3_vl3_rr1.wav",
+    "bytes": 1209910,
+    "sha256": "554666010bcc0098476c88be7df362f8612339405a8bf3ef43cbb9bd0eecb82b",
+    "root": 60,
+    "hz": 261.54,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "p67",
+    "instrument": "piano",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/002-Bright%20Acoustic%20Piano/Upright1_Sus_G3_vl3_rr1.wav",
+    "bytes": 800920,
+    "sha256": "a36c5e2f28016a87cb9093acd107b018849de354fd1a98db076a130815541c79",
+    "root": 67,
+    "hz": 392.6,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "p72",
+    "instrument": "piano",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/002-Bright%20Acoustic%20Piano/Upright1_Sus_C4_vl3_rr1.wav",
+    "bytes": 828640,
+    "sha256": "93667c8b5cdbc753cce87615e8f1c744dda10c7fac1e501e85bff4c19f2e5d51",
+    "root": 72,
+    "hz": 523.28,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "p79",
+    "instrument": "piano",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/002-Bright%20Acoustic%20Piano/Upright1_Sus_G4_vl3_rr1.wav",
+    "bytes": 741814,
+    "sha256": "05cd664bc032f287808786f64dff16e90b01ab35b950e918474f07c88c9fcb56",
+    "root": 79,
+    "hz": 784.7,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "f36",
+    "instrument": "fingerbass",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/034-Electric%20Bass%20%28finger%29/killer_bass_c3_vl4.wav",
+    "bytes": 510512,
+    "sha256": "56b443546975a472dc8f5be61c93bea38741e42ee5d6dfadb4a134fea0046bf4",
+    "root": 36,
+    "hz": 65.9,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "f42",
+    "instrument": "fingerbass",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/034-Electric%20Bass%20%28finger%29/killer_bass_gb3_vl4.wav",
+    "bytes": 493847,
+    "sha256": "7eafd8bd2fc749b70b7036e6cd73b25873539731ffb45dab49f53fdc65cbea9c",
+    "root": 42,
+    "hz": 93.02,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "f48",
+    "instrument": "fingerbass",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/034-Electric%20Bass%20%28finger%29/killer_bass_c4_vl4.wav",
+    "bytes": 383993,
+    "sha256": "a22667c02e74915c6dc1019bfe010ff32eddd9c06f17525e63d3688d8fac786a",
+    "root": 48,
+    "hz": 131.24,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "f54",
+    "instrument": "fingerbass",
+    "url": "https://raw.githubusercontent.com/sfzinstruments/Discord-SFZ-GM-Bank/7a9c478fe331f94f246d33332f0adedb25bbbe27/Discord%20GM/Melodic/034-Electric%20Bass%20%28finger%29/killer_bass_gb4_vl4.wav",
+    "bytes": 567611,
+    "sha256": "9b83c1850a1644ed940a5af0e8707673a235a2a9398d1c1411b7bb5546c8e1d8",
+    "root": 54,
+    "hz": 185.6,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "hat",
+    "instrument": "hat",
+    "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/92e63f2b18a693aff96b14b19731384bfd09daa6/etc/samples/drum_cymbal_closed.flac",
+    "bytes": 20943,
+    "sha256": "f3b9d6bb14f75ba06ef633baf58b1f75f0e2ea5e07edd491f0a22aedb2480d62",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "snare",
+    "instrument": "snare",
+    "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/92e63f2b18a693aff96b14b19731384bfd09daa6/etc/samples/drum_snare_soft.flac",
+    "bytes": 23031,
+    "sha256": "3da004f932da94c4a4ccf1066f973c08ebe314875304333c1b257dbd6725ad9e",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "clap1",
+    "instrument": "clap",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claps/Clap_rr1.wav",
+    "bytes": 141974,
+    "sha256": "4c9f3fe4a34733b9be6ed9ce5e5aad48b19c1029ae9c6dd1b96294a847539e3f",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "clap2",
+    "instrument": "clap",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claps/Clap_rr2.wav",
+    "bytes": 136950,
+    "sha256": "5ae64e838b76d0658cc541f07c3c7dcfd4b08815a915f32843a8279bf2c33b9a",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "clap3",
+    "instrument": "clap",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claps/Clap_rr3.wav",
+    "bytes": 132222,
+    "sha256": "e8c13dc41f31b479f8e3ec49e9dfc49c17d299cce36eedb657fe170f0e6fcb44",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "clap4",
+    "instrument": "clap",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Idiophones/Struck%20Idiophones/Claps/Clap_rr4.wav",
+    "bytes": 147686,
+    "sha256": "3415613351d0af8de674ebc3e8200784c2ffc691da60698cb81ba03704ad748a",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "strings69",
+    "instrument": "strings",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_A3_v2.wav",
+    "bytes": 1671704,
+    "sha256": "3fc4a9e22037643fce11e755da72c61c664893f83e637c24a7b5c2d3824ab986",
+    "root": 69,
+    "hz": 441.033,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "strings83",
+    "instrument": "strings",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_B4_v2.wav",
+    "bytes": 1923744,
+    "sha256": "bdb85532f47e4ebd681f9617a415116e7e5aeb786dce2eeab5ab9b93c1b31644",
+    "root": 83,
+    "hz": 987.045,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "strings72",
+    "instrument": "strings",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_C4_v2.wav",
+    "bytes": 2017512,
+    "sha256": "5857387b40c412f756ef281c1171247664432a4e5078c98142d595d15cd92ef9",
+    "root": 72,
+    "hz": 522.083,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "strings62",
+    "instrument": "strings",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_D3_v2.wav",
+    "bytes": 2457908,
+    "sha256": "77893dbf1ea1be8c40ad756d16b916298e6b1b0742495e9853e020375592357c",
+    "root": 62,
+    "hz": 295.509,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "strings76",
+    "instrument": "strings",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_E4_v2.wav",
+    "bytes": 1702620,
+    "sha256": "030c09a631ebbc7304fc0b47bb5c346cd646e7451d9fdc531870f2534c60d9e9",
+    "root": 76,
+    "hz": 658.09,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "strings66",
+    "instrument": "strings",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_F%233_v2.wav",
+    "bytes": 1720800,
+    "sha256": "d7bc6b4c259b9543de4fe66228ee107205b8f539c8d7c1de71f5781d45a14fc7",
+    "root": 66,
+    "hz": 368.174,
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "strings79",
+    "instrument": "strings",
+    "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Violin%20Section/susVib/VlnEns_susVib_G4_v2.wav",
+    "bytes": 2150136,
+    "sha256": "a1d6d5a0397541692e2f88a0cd9820eabe90407784ee631aa3bfa74772637a65",
+    "root": 79,
+    "hz": 782.322,
+    "license": "CC0-1.0"
+  }
+]
